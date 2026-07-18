@@ -1,0 +1,11 @@
+AI Workflow Comparison
+
+For this exercise I built the same student registration form twice using two different prompting approaches. The purpose was to compare how the quality of the generated code changed when the AI was given very little information versus clear requirements and a review process.
+
+In the first round I used a single short prompt asking the AI to build a student registration form. I accepted the generated code without adding more instructions or asking for improvements. My review was limited to checking that the project opened correctly in the browser and that the generated files worked. The result was usable, but there were several areas that were left to the AI's assumptions because I had not provided enough guidance.
+
+In the second round I started a new AI session and used a more detailed prompt. Before writing code, I asked the AI to explain its plan and waited for that response before continuing. The prompt included requirements for validation, responsive design, accessibility, semantic HTML and keeping the project separated into HTML, CSS and JavaScript files. After the implementation was finished, I also asked the AI to review its own work, look for bugs and edge cases, and verify that the requested requirements had been completed.
+
+The second approach produced a better result with less manual review. The generated code followed the requested structure more closely and included validation, clearer form behaviour and better accessibility practices. Although writing the detailed prompt took a few extra minutes, it reduced the amount of time needed to review the generated code afterwards. This showed that spending more time on the prompt can improve the overall development workflow.
+
+One mistake I noticed during the process was that I initially only confirmed that the project loaded successfully instead of checking every requirement in detail. The experience showed that simply accepting AI output is not enough, even when the application appears to work. A structured workflow that includes planning, verification and review is more reliable than generating code from a single vague prompt.
