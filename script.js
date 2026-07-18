@@ -1,130 +1,81 @@
 const form = document.getElementById("registration-form");
+const submitBtn = document.getElementById("submit-btn");
 const successMessage = document.getElementById("success-message");
 const successSummary = document.getElementById("success-summary");
 const registerAnotherBtn = document.getElementById("register-another");
 
+const FIELD_NAMES = ["fullName", "email", "phone", "studentId", "department", "semester"];
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_PATTERN = /^[\d\s\-+().]{10,}$/;
+const STUDENT_ID_PATTERN = /^[A-Za-z0-9-]{5,}$/;
+const NAME_PATTERN = /^[\p{L}\s'-]{2,}$/u;
+const TEXT_FIELDS = ["fullName", "email", "phone", "studentId"];
+
+function isRequired(value) {
+  return value.trim().length > 0;
+}
+
+function isValidEmail(value) {
+  return EMAIL_PATTERN.test(value.trim());
+}
+
+function isValidPhone(value) {
+  const digits = value.replace(/\D/g, "");
+  return digits.length >= 10 && PHONE_PATTERN.test(value);
+}
+
 const validators = {
-  firstName: (value) => {
-    if (!value.trim()) return "First name is required.";
-    if (value.trim().length < 2) return "First name must be at least 2 characters.";
+  fullName(value) {
+    const trimmed = value.trim();
+    if (!trimmed) return "Full name is required.";
+    if (trimmed.length < 2) return "Full name must be at least 2 characters.";
+    if (!NAME_PATTERN.test(trimmed)) return "Full name can only contain letters, spaces, hyphens, and apostrophes.";
     return "";
   },
 
-  lastName: (value) => {
-    if (!value.trim()) return "Last name is required.";
-    if (value.trim().length < 2) return "Last name must be at least 2 characters.";
+  email(value) {
+    if (!isRequired(value)) return "Email is required.";
+    if (!isValidEmail(value)) return "Please enter a valid email address.";
     return "";
   },
 
-  dateOfBirth: (value) => {
-    if (!value) return "Date of birth is required.";
-    const birthDate = new Date(value);
-    const today = new Date();
-    let age = today.getFullYear() - birthDate.getFullYear();
-    const monthDiff = today.getMonth() - birthDate.getMonth();
-    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
-      age--;
-    }
-    if (age < 16) return "Student must be at least 16 years old.";
-    if (age > 100) return "Please enter a valid date of birth.";
+  phone(value) {
+    if (!isRequired(value)) return "Phone number is required.";
+    if (!isValidPhone(value)) return "Please enter a valid phone number (at least 10 digits).";
     return "";
   },
 
-  gender: () => {
-    const selected = form.querySelector('input[name="gender"]:checked');
-    return selected ? "" : "Please select a gender.";
-  },
-
-  email: (value) => {
-    if (!value.trim()) return "Email is required.";
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(value)) return "Please enter a valid email address.";
+  studentId(value) {
+    const trimmed = value.trim();
+    if (!trimmed) return "Student ID is required.";
+    if (!STUDENT_ID_PATTERN.test(trimmed)) return "Student ID must be at least 5 alphanumeric characters.";
     return "";
   },
 
-  phone: (value) => {
-    if (!value.trim()) return "Phone number is required.";
-    const phonePattern = /^[\d\s\-+().]{10,}$/;
-    if (!phonePattern.test(value)) return "Please enter a valid phone number.";
+  department(value) {
+    if (!value) return "Please select a department.";
     return "";
   },
 
-  street: (value) => {
-    if (!value.trim()) return "Street address is required.";
+  semester(value) {
+    if (!value) return "Please select a semester.";
     return "";
-  },
-
-  city: (value) => {
-    if (!value.trim()) return "City is required.";
-    return "";
-  },
-
-  state: (value) => {
-    if (!value.trim()) return "State / Province is required.";
-    return "";
-  },
-
-  zip: (value) => {
-    if (!value.trim()) return "ZIP / Postal code is required.";
-    if (value.trim().length < 4) return "Please enter a valid postal code.";
-    return "";
-  },
-
-  studentId: (value) => {
-    if (!value.trim()) return "Student ID is required.";
-    const idPattern = /^[A-Za-z0-9\-]{5,}$/;
-    if (!idPattern.test(value.trim())) return "Student ID must be at least 5 alphanumeric characters.";
-    return "";
-  },
-
-  program: (value) => {
-    if (!value) return "Please select a program.";
-    return "";
-  },
-
-  year: (value) => {
-    if (!value) return "Please select an academic year.";
-    return "";
-  },
-
-  enrollmentDate: (value) => {
-    if (!value) return "Enrollment date is required.";
-    const enrollment = new Date(value);
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    if (enrollment < today) return "Enrollment date cannot be in the past.";
-    return "";
-  },
-
-  emergencyName: (value) => {
-    if (!value.trim()) return "Emergency contact name is required.";
-    return "";
-  },
-
-  emergencyPhone: (value) => {
-    if (!value.trim()) return "Emergency contact phone is required.";
-    const phonePattern = /^[\d\s\-+().]{10,}$/;
-    if (!phonePattern.test(value)) return "Please enter a valid phone number.";
-    return "";
-  },
-
-  relationship: (value) => {
-    if (!value) return "Please select a relationship.";
-    return "";
-  },
-
-  terms: () => {
-    const checkbox = document.getElementById("terms");
-    return checkbox.checked ? "" : "You must agree to the terms before submitting.";
   },
 };
 
-function showError(fieldName, message) {
-  const input = document.getElementById(fieldName) || form.querySelector(`[name="${fieldName}"]`);
+function getFieldElements(fieldName) {
+  const input = document.getElementById(fieldName);
   const errorEl = document.getElementById(`${fieldName}-error`);
+  return { input, errorEl };
+}
 
-  if (input && input.type !== "radio" && input.type !== "checkbox") {
+function showError(fieldName, message) {
+  const { input, errorEl } = getFieldElements(fieldName);
+
+  if (input) {
     input.classList.add("invalid");
+    input.setAttribute("aria-invalid", "true");
   }
 
   if (errorEl) {
@@ -133,11 +84,11 @@ function showError(fieldName, message) {
 }
 
 function clearError(fieldName) {
-  const input = document.getElementById(fieldName);
-  const errorEl = document.getElementById(`${fieldName}-error`);
+  const { input, errorEl } = getFieldElements(fieldName);
 
   if (input) {
     input.classList.remove("invalid");
+    input.setAttribute("aria-invalid", "false");
   }
 
   if (errorEl) {
@@ -145,53 +96,43 @@ function clearError(fieldName) {
   }
 }
 
-function validateField(fieldName) {
+function validateField(fieldName, showErrors = true) {
   const validator = validators[fieldName];
   if (!validator) return true;
 
-  let value = "";
-  if (fieldName === "gender" || fieldName === "terms") {
-    const message = validator();
-    if (message) {
-      showError(fieldName, message);
-      return false;
-    }
-    clearError(fieldName);
-    return true;
-  }
-
-  const input = document.getElementById(fieldName);
-  value = input ? input.value : "";
+  const { input } = getFieldElements(fieldName);
+  const value = input ? input.value : "";
   const message = validator(value);
 
   if (message) {
-    showError(fieldName, message);
+    if (showErrors) showError(fieldName, message);
     return false;
   }
 
-  clearError(fieldName);
+  if (showErrors) clearError(fieldName);
   return true;
 }
 
-function validateForm() {
-  let isValid = true;
-  Object.keys(validators).forEach((fieldName) => {
-    if (!validateField(fieldName)) {
-      isValid = false;
-    }
-  });
-  return isValid;
+function validateForm(showErrors = true) {
+  return FIELD_NAMES.every((fieldName) => validateField(fieldName, showErrors));
+}
+
+function updateSubmitButton() {
+  const isValid = validateForm(false);
+  submitBtn.disabled = !isValid;
 }
 
 function getFormData() {
-  const formData = new FormData(form);
-  const data = Object.fromEntries(formData.entries());
-  data.gender = form.querySelector('input[name="gender"]:checked')?.value || "";
-  data.terms = document.getElementById("terms").checked;
+  const data = Object.fromEntries(new FormData(form).entries());
+  TEXT_FIELDS.forEach((field) => {
+    if (typeof data[field] === "string") {
+      data[field] = data[field].trim();
+    }
+  });
   return data;
 }
 
-function formatProgram(value) {
+function formatLabel(value) {
   return value
     .split("-")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
@@ -202,16 +143,9 @@ function showSuccess(data) {
   form.hidden = true;
   successMessage.hidden = false;
 
-  const yearLabels = {
-    1: "1st Year",
-    2: "2nd Year",
-    3: "3rd Year",
-    4: "4th Year",
-    graduate: "Graduate",
-  };
+  successSummary.textContent = `${data.fullName} has been registered for ${formatLabel(data.department)} (${formatLabel(data.semester)}). A confirmation will be sent to ${data.email}.`;
 
-  successSummary.textContent = `${data.firstName} ${data.lastName} has been registered for ${formatProgram(data.program)} (${yearLabels[data.year] || data.year}). A confirmation will be sent to ${data.email}.`;
-
+  successMessage.focus();
   console.log("Registration submitted:", data);
 }
 
@@ -219,35 +153,51 @@ function resetFormView() {
   form.reset();
   form.hidden = false;
   successMessage.hidden = true;
-  Object.keys(validators).forEach(clearError);
+  FIELD_NAMES.forEach(clearError);
+  updateSubmitButton();
+  document.getElementById("fullName").focus();
 }
 
-Object.keys(validators).forEach((fieldName) => {
-  const input = document.getElementById(fieldName);
-  if (input) {
-    input.addEventListener("blur", () => validateField(fieldName));
-    input.addEventListener("input", () => {
-      if (input.classList.contains("invalid")) {
-        validateField(fieldName);
-      }
-    });
-  }
-});
+function scrollToFirstError() {
+  const firstInvalid = form.querySelector(".invalid");
+  if (!firstInvalid) return;
 
-form.querySelectorAll('input[name="gender"]').forEach((radio) => {
-  radio.addEventListener("change", () => validateField("gender"));
-});
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  firstInvalid.scrollIntoView({
+    behavior: prefersReducedMotion ? "auto" : "smooth",
+    block: "center",
+  });
+  firstInvalid.focus();
+}
 
-document.getElementById("terms").addEventListener("change", () => validateField("terms"));
+FIELD_NAMES.forEach((fieldName) => {
+  const { input } = getFieldElements(fieldName);
+  if (!input) return;
+
+  input.addEventListener("blur", () => {
+    validateField(fieldName);
+    updateSubmitButton();
+  });
+
+  input.addEventListener("input", () => {
+    if (input.classList.contains("invalid")) {
+      validateField(fieldName);
+    }
+    updateSubmitButton();
+  });
+
+  input.addEventListener("change", () => {
+    validateField(fieldName);
+    updateSubmitButton();
+  });
+});
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
   if (!validateForm()) {
-    const firstInvalid = form.querySelector(".invalid") || form.querySelector(".error-message:not(:empty)");
-    if (firstInvalid) {
-      firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
+    scrollToFirstError();
+    updateSubmitButton();
     return;
   }
 
@@ -256,8 +206,11 @@ form.addEventListener("submit", (event) => {
 
 form.addEventListener("reset", () => {
   setTimeout(() => {
-    Object.keys(validators).forEach(clearError);
+    FIELD_NAMES.forEach(clearError);
+    updateSubmitButton();
   }, 0);
 });
 
 registerAnotherBtn.addEventListener("click", resetFormView);
+
+updateSubmitButton();
