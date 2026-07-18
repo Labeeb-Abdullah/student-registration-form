@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="form-title">
+      <header class="card__header">
+        <p class="card__eyebrow">University Enrollment</p>
+        <h1 id="form-title">Student Registration Form</h1>
+        <p class="card__subtitle">Complete all required fields to register for the upcoming academic session.</p>
+      </header>
+
+      <form id="registration-form" class="form" novalidate>
+        <fieldset class="form__section">
+          <legend>Personal Information</legend>
+
+          <div class="form__row">
+            <div class="form__group">
+              <label for="firstName">First Name <span class="required">*</span></label>
+              <input type="text" id="firstName" name="firstName" autocomplete="given-name" required>
+              <span class="error-message" id="firstName-error"></span>
+            </div>
+
+            <div class="form__group">
+              <label for="lastName">Last Name <span class="required">*</span></label>
+              <input type="text" id="lastName" name="lastName" autocomplete="family-name" required>
+              <span class="error-message" id="lastName-error"></span>
+            </div>
+          </div>
+
+          <div class="form__row">
+            <div class="form__group">
+              <label for="dateOfBirth">Date of Birth <span class="required">*</span></label>
+              <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+              <span class="error-message" id="dateOfBirth-error"></span>
+            </div>
+
+            <div class="form__group">
+              <span class="form__label">Gender <span class="required">*</span></span>
+              <div class="radio-group" role="radiogroup" aria-labelledby="gender-label">
+                <label class="radio-option">
+                  <input type="radio" name="gender" value="male">
+                  Male
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="gender" value="female">
+                  Female
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="gender" value="other">
+                  Other
+                </label>
+              </div>
+              <span class="error-message" id="gender-error"></span>
+            </div>
+          </div>
+
+          <div class="form__row">
+            <div class="form__group">
+              <label for="email">Email Address <span class="required">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" placeholder="student@university.edu" required>
+              <span class="error-message" id="email-error"></span>
+            </div>
+
+            <div class="form__group">
+              <label for="phone">Phone Number <span class="required">*</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+1 (555) 000-0000" required>
+              <span class="error-message" id="phone-error"></span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form__section">
+          <legend>Address</legend>
+
+          <div class="form__group">
+            <label for="street">Street Address <span class="required">*</span></label>
+            <input type="text" id="street" name="street" autocomplete="street-address" required>
+            <span class="error-message" id="street-error"></span>
+          </div>
+
+          <div class="form__row form__row--three">
+            <div class="form__group">
+              <label for="city">City <span class="required">*</span></label>
+              <input type="text" id="city" name="city" autocomplete="address-level2" required>
+              <span class="error-message" id="city-error"></span>
+            </div>
+
+            <div class="form__group">
+              <label for="state">State / Province <span class="required">*</span></label>
+              <input type="text" id="state" name="state" autocomplete="address-level1" required>
+              <span class="error-message" id="state-error"></span>
+            </div>
+
+            <div class="form__group">
+              <label for="zip">ZIP / Postal Code <span class="required">*</span></label>
+              <input type="text" id="zip" name="zip" autocomplete="postal-code" required>
+              <span class="error-message" id="zip-error"></span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form__section">
+          <legend>Academic Details</legend>
+
+          <div class="form__row">
+            <div class="form__group">
+              <label for="studentId">Student ID <span class="required">*</span></label>
+              <input type="text" id="studentId" name="studentId" placeholder="STU-2026-001" required>
+              <span class="error-message" id="studentId-error"></span>
+            </div>
+
+            <div class="form__group">
+              <label for="program">Program / Course <span class="required">*</span></label>
+              <select id="program" name="program" required>
+                <option value="">Select a program</option>
+                <option value="computer-science">Computer Science</option>
+                <option value="business-administration">Business Administration</option>
+                <option value="electrical-engineering">Electrical Engineering</option>
+                <option value="psychology">Psychology</option>
+                <option value="biology">Biology</option>
+                <option value="fine-arts">Fine Arts</option>
+              </select>
+              <span class="error-message" id="program-error"></span>
+            </div>
+          </div>
+
+          <div class="form__row">
+            <div class="form__group">
+              <label for="year">Academic Year <span class="required">*</span></label>
+              <select id="year" name="year" required>
+                <option value="">Select year</option>
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+                <option value="graduate">Graduate</option>
+              </select>
+              <span class="error-message" id="year-error"></span>
+            </div>
+
+            <div class="form__group">
+              <label for="enrollmentDate">Enrollment Date <span class="required">*</span></label>
+              <input type="date" id="enrollmentDate" name="enrollmentDate" required>
+              <span class="error-message" id="enrollmentDate-error"></span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form__section">
+          <legend>Emergency Contact</legend>
+
+          <div class="form__row">
+            <div class="form__group">
+              <label for="emergencyName">Contact Name <span class="required">*</span></label>
+              <input type="text" id="emergencyName" name="emergencyName" required>
+              <span class="error-message" id="emergencyName-error"></span>
+            </div>
+
+            <div class="form__group">
+              <label for="emergencyPhone">Contact Phone <span class="required">*</span></label>
+              <input type="tel" id="emergencyPhone" name="emergencyPhone" required>
+              <span class="error-message" id="emergencyPhone-error"></span>
+            </div>
+          </div>
+
+          <div class="form__group">
+            <label for="relationship">Relationship <span class="required">*</span></label>
+            <select id="relationship" name="relationship" required>
+              <option value="">Select relationship</option>
+              <option value="parent">Parent</option>
+              <option value="guardian">Guardian</option>
+              <option value="spouse">Spouse</option>
+              <option value="sibling">Sibling</option>
+              <option value="other">Other</option>
+            </select>
+            <span class="error-message" id="relationship-error"></span>
+          </div>
+        </fieldset>
+
+        <fieldset class="form__section">
+          <legend>Additional Information</legend>
+
+          <div class="form__group">
+            <label for="notes">Notes (optional)</label>
+            <textarea id="notes" name="notes" rows="4" placeholder="Any additional information you'd like to share..."></textarea>
+          </div>
+
+          <div class="form__group">
+            <label class="checkbox-option">
+              <input type="checkbox" id="terms" name="terms" required>
+              I confirm that the information provided is accurate and I agree to the university policies.
+            </label>
+            <span class="error-message" id="terms-error"></span>
+          </div>
+        </fieldset>
+
+        <div class="form__actions">
+          <button type="reset" class="btn btn--secondary">Reset</button>
+          <button type="submit" class="btn btn--primary">Register Student</button>
+        </div>
+      </form>
+
+      <div id="success-message" class="success-message" hidden>
+        <div class="success-message__icon" aria-hidden="true">✓</div>
+        <h2>Registration Successful!</h2>
+        <p id="success-summary">Your student registration has been submitted.</p>
+        <button type="button" id="register-another" class="btn btn--primary">Register Another Student</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
